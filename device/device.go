@@ -13,10 +13,10 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/tailscale/wireguard-go/conn"
-	"github.com/tailscale/wireguard-go/ratelimiter"
-	"github.com/tailscale/wireguard-go/rwcancel"
-	"github.com/tailscale/wireguard-go/tun"
+	"github.com/giangv11/wireguard-go1/conn"
+	"github.com/giangv11/wireguard-go1/ratelimiter"
+	"github.com/giangv11/wireguard-go1/rwcancel"
+	"github.com/giangv11/wireguard-go1/tun"
 )
 
 type Device struct {
@@ -622,3 +622,4 @@ func (device *Device) BindClose() error {
 	device.net.Unlock()
 	return err
 }
+

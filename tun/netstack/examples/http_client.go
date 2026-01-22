@@ -13,9 +13,9 @@ import (
 	"net/http"
 	"net/netip"
 
-	"github.com/tailscale/wireguard-go/conn"
-	"github.com/tailscale/wireguard-go/device"
-	"github.com/tailscale/wireguard-go/tun/netstack"
+	"github.com/giangv11/wireguard-go1/conn"
+	"github.com/giangv11/wireguard-go1/device"
+	"github.com/giangv11/wireguard-go1/tun/netstack"
 )
 
 func main() {
@@ -52,3 +52,4 @@ endpoint=127.0.0.1:58120
 	}
 	log.Println(string(body))
 }
+

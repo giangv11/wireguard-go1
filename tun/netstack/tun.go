@@ -22,7 +22,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/tailscale/wireguard-go/tun"
+	"github.com/giangv11/wireguard-go1/tun"
 
 	"golang.org/x/net/dns/dnsmessage"
 	"gvisor.dev/gvisor/pkg/buffer"
@@ -1053,3 +1053,4 @@ func (tnet *Net) DialContext(ctx context.Context, network, address string) (net.
 func (tnet *Net) Dial(network, address string) (net.Conn, error) {
 	return tnet.DialContext(context.Background(), network, address)
 }
+

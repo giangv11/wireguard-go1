@@ -11,7 +11,7 @@ import (
 	"net/netip"
 	"os"
 
-	"github.com/tailscale/wireguard-go/tun"
+	"github.com/giangv11/wireguard-go1/tun"
 )
 
 func Ping(dst, src netip.Addr) []byte {
@@ -153,3 +153,4 @@ func (t *chTun) Close() error {
 	t.Write(nil, -1)
 	return nil
 }
+

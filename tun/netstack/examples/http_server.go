@@ -14,9 +14,9 @@ import (
 	"net/http"
 	"net/netip"
 
-	"github.com/tailscale/wireguard-go/conn"
-	"github.com/tailscale/wireguard-go/device"
-	"github.com/tailscale/wireguard-go/tun/netstack"
+	"github.com/giangv11/wireguard-go1/conn"
+	"github.com/giangv11/wireguard-go1/device"
+	"github.com/giangv11/wireguard-go1/tun/netstack"
 )
 
 func main() {
@@ -49,3 +49,4 @@ persistent_keepalive_interval=25
 		log.Panicln(err)
 	}
 }
+

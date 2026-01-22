@@ -12,7 +12,7 @@ import (
 	"net/netip"
 	"os"
 
-	"github.com/tailscale/wireguard-go/conn"
+	"github.com/giangv11/wireguard-go1/conn"
 )
 
 type ChannelBind struct {
@@ -135,3 +135,4 @@ func (c *ChannelBind) ParseEndpoint(s string) (conn.Endpoint, error) {
 	}
 	return ChannelEndpoint(addr.Port()), nil
 }
+

@@ -20,7 +20,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/tailscale/wireguard-go/ipc/namedpipe"
+	"github.com/giangv11/wireguard-go1/ipc/namedpipe"
 	"golang.org/x/sys/windows"
 )
 
@@ -672,3 +672,4 @@ func TestListenConnectRace(t *testing.T) {
 		wg.Wait()
 	}
 }
+

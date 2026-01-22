@@ -14,10 +14,10 @@ import (
 	"runtime"
 	"strconv"
 
-	"github.com/tailscale/wireguard-go/conn"
-	"github.com/tailscale/wireguard-go/device"
-	"github.com/tailscale/wireguard-go/ipc"
-	"github.com/tailscale/wireguard-go/tun"
+	"github.com/giangv11/wireguard-go1/conn"
+	"github.com/giangv11/wireguard-go1/device"
+	"github.com/giangv11/wireguard-go1/ipc"
+	"github.com/giangv11/wireguard-go1/tun"
 	"golang.org/x/sys/unix"
 )
 
@@ -266,3 +266,4 @@ func main() {
 
 	logger.Verbosef("Shutting down")
 }
+

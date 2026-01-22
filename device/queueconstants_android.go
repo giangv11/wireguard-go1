@@ -5,7 +5,7 @@
 
 package device
 
-import "github.com/tailscale/wireguard-go/conn"
+import "github.com/giangv11/wireguard-go1/conn"
 
 /* Reduce memory consumption for Android */
 
@@ -17,3 +17,4 @@ const (
 	MaxSegmentSize             = 2200
 	PreallocatedBuffersPerPool = 4096
 )
+

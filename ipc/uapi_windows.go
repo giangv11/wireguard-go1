@@ -8,7 +8,7 @@ package ipc
 import (
 	"net"
 
-	"github.com/tailscale/wireguard-go/ipc/namedpipe"
+	"github.com/giangv11/wireguard-go1/ipc/namedpipe"
 	"golang.org/x/sys/windows"
 )
 
@@ -86,3 +86,4 @@ func UAPIListen(name string) (net.Listener, error) {
 
 	return uapi, nil
 }
+

@@ -13,8 +13,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/tailscale/wireguard-go/conn"
-	"github.com/tailscale/wireguard-go/tun"
+	"github.com/giangv11/wireguard-go1/conn"
+	"github.com/giangv11/wireguard-go1/tun"
 	"golang.org/x/crypto/chacha20poly1305"
 	"golang.org/x/net/ipv4"
 	"golang.org/x/net/ipv6"
@@ -550,3 +550,4 @@ func (peer *Peer) RoutineSequentialSender(maxBatchSize int) {
 		peer.keepKeyFreshSending()
 	}
 }
+

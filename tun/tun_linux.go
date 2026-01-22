@@ -17,8 +17,8 @@ import (
 	"time"
 	"unsafe"
 
-	"github.com/tailscale/wireguard-go/conn"
-	"github.com/tailscale/wireguard-go/rwcancel"
+	"github.com/giangv11/wireguard-go1/conn"
+	"github.com/giangv11/wireguard-go1/rwcancel"
 	"golang.org/x/sys/unix"
 )
 
@@ -652,3 +652,4 @@ func CreateUnmonitoredTUNFromFD(fd int) (Device, string, error) {
 	}
 	return tun, name, err
 }
+

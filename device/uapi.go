@@ -18,7 +18,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/tailscale/wireguard-go/ipc"
+	"github.com/giangv11/wireguard-go1/ipc"
 )
 
 type IPCError struct {
@@ -455,3 +455,4 @@ func (device *Device) IpcHandle(socket net.Conn) {
 		buffered.Flush()
 	}
 }
+

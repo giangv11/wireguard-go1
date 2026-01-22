@@ -1,4 +1,4 @@
-//go:build darwin || freebsd
+//go:build darwin || freebsd || netbsd
 
 /* SPDX-License-Identifier: MIT
  *
@@ -22,3 +22,4 @@ func (tun *NativeTun) operateOnFd(fn func(fd uintptr)) {
 		tun.errors <- fmt.Errorf("unable to control sysconn for tunfile: %s", err.Error())
 	}
 }
+

@@ -9,7 +9,7 @@ import (
 	"net"
 	"os"
 
-	"github.com/tailscale/wireguard-go/rwcancel"
+	"github.com/giangv11/wireguard-go1/rwcancel"
 	"golang.org/x/sys/unix"
 )
 
@@ -127,3 +127,4 @@ func UAPIListen(name string, file *os.File) (net.Listener, error) {
 
 	return uapi, nil
 }
+

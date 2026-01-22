@@ -17,9 +17,9 @@ import (
 	"golang.org/x/net/icmp"
 	"golang.org/x/net/ipv4"
 
-	"github.com/tailscale/wireguard-go/conn"
-	"github.com/tailscale/wireguard-go/device"
-	"github.com/tailscale/wireguard-go/tun/netstack"
+	"github.com/giangv11/wireguard-go1/conn"
+	"github.com/giangv11/wireguard-go1/device"
+	"github.com/giangv11/wireguard-go1/tun/netstack"
 )
 
 func main() {
@@ -73,3 +73,4 @@ allowed_ip=0.0.0.0/0
 	}
 	log.Printf("Ping latency: %v", time.Since(start))
 }
+

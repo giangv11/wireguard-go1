@@ -1,4 +1,4 @@
-module github.com/tailscale/wireguard-go
+module github.com/giangv11/wireguard-go1
 
 go 1.25
 

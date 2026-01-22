@@ -9,7 +9,7 @@ import (
 	"net/netip"
 	"testing"
 
-	"github.com/tailscale/wireguard-go/conn"
+	"github.com/giangv11/wireguard-go1/conn"
 	"golang.org/x/sys/unix"
 	"gvisor.dev/gvisor/pkg/tcpip"
 	"gvisor.dev/gvisor/pkg/tcpip/header"
@@ -762,3 +762,4 @@ func Test_udpPacketsCanCoalesce(t *testing.T) {
 		})
 	}
 }
+

@@ -8,7 +8,7 @@ package device
 import (
 	"fmt"
 
-	"github.com/tailscale/wireguard-go/tun"
+	"github.com/giangv11/wireguard-go1/tun"
 )
 
 const DefaultMTU = 1420
@@ -51,3 +51,4 @@ func (device *Device) RoutineTUNEventReader() {
 
 	device.log.Verbosef("Routine: event worker - stopped")
 }
+

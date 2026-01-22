@@ -17,7 +17,7 @@ import (
 
 	"golang.org/x/sys/windows"
 
-	"github.com/tailscale/wireguard-go/conn/winrio"
+	"github.com/giangv11/wireguard-go1/conn/winrio"
 )
 
 const (
@@ -600,3 +600,4 @@ func bindSocketToInterface6(handle windows.Handle, interfaceIndex uint32) error 
 	const IPV6_UNICAST_IF = 31
 	return windows.SetsockoptInt(handle, windows.IPPROTO_IPV6, IPV6_UNICAST_IF, int(interfaceIndex))
 }
+

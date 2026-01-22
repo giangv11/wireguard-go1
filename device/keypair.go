@@ -11,7 +11,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/tailscale/wireguard-go/replay"
+	"github.com/giangv11/wireguard-go1/replay"
 )
 
 /* Due to limitations in Go and /x/crypto there is currently
@@ -50,3 +50,4 @@ func (device *Device) DeleteKeypair(key *Keypair) {
 		device.indexTable.Delete(key.localIndex)
 	}
 }
+

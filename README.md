@@ -1,77 +1,125 @@
-# Go Implementation of [WireGuard](https://www.wireguard.com/)
+# WireGuard-Go1 with NetBSD TUN Support
 
-This is an implementation of WireGuard in Go.
+Complete wireguard-go package with NetBSD TUN networking support, ready to push to `github.com/giangv11/wireguard-go1`.
 
-## Usage
+## ✅ Package Status
 
-Most Linux kernel WireGuard users are used to adding an interface with `ip link add wg0 type wireguard`. With wireguard-go, instead simply run:
+- ✅ **Complete package structure** - All packages included (device, conn, ipc, tun, etc.)
+- ✅ **Module name updated** - `github.com/giangv11/wireguard-go1`
+- ✅ **All import paths updated** - No old `github.com/tailscale/wireguard-go` references
+- ✅ **NetBSD TUN support** - Complete `tun/tun_netbsd.go` implementation
+- ✅ **operateonfd.go updated** - Includes `netbsd` in build tags
 
-```
-$ wireguard-go wg0
-```
-
-This will create an interface and fork into the background. To remove the interface, use the usual `ip link del wg0`, or if your system does not support removing interfaces directly, you may instead remove the control socket via `rm -f /var/run/wireguard/wg0.sock`, which will result in wireguard-go shutting down.
-
-To run wireguard-go without forking to the background, pass `-f` or `--foreground`:
+## 📦 Package Structure
 
 ```
-$ wireguard-go -f wg0
+wireguard-go1/
+├── go.mod                    ✅ github.com/giangv11/wireguard-go1
+├── device/                   ✅ Complete device implementation
+├── conn/                     ✅ Network connection bindings
+├── ipc/                      ✅ Inter-process communication
+├── tun/                      ✅ TUN device implementations
+│   ├── tun_netbsd.go         ✅ Complete NetBSD TUN support
+│   └── operateonfd.go        ✅ Includes netbsd build tag
+├── ratelimiter/              ✅ Rate limiting
+├── replay/                   ✅ Replay attack prevention
+├── rwcancel/                 ✅ Read/write cancellation
+└── tai64n/                   ✅ Timestamp handling
 ```
 
-When an interface is running, you may use [`wg(8)`](https://git.zx2c4.com/wireguard-tools/about/src/man/wg.8) to configure it, as well as the usual `ip(8)` and `ifconfig(8)` commands.
+## 🚀 Next Steps: Push to GitHub
 
-To run with more logging you may set the environment variable `LOG_LEVEL=debug`.
+### Step 1: Initialize Git and Commit
 
-## Platforms
+```bash
+cd "d:\New folder\golang\wireguard-go1"
 
-### Linux
+# Initialize git (if not already done)
+git init
 
-This will run on Linux; however you should instead use the kernel module, which is faster and better integrated into the OS. See the [installation page](https://www.wireguard.com/install/) for instructions.
+# Add all files
+git add .
 
-### macOS
-
-This runs on macOS using the utun driver. It does not yet support sticky sockets, and won't support fwmarks because of Darwin limitations. Since the utun driver cannot have arbitrary interface names, you must either use `utun[0-9]+` for an explicit interface name or `utun` to have the kernel select one for you. If you choose `utun` as the interface name, and the environment variable `WG_TUN_NAME_FILE` is defined, then the actual name of the interface chosen by the kernel is written to the file specified by that variable.
-
-### Windows
-
-This runs on Windows, but you should instead use it from the more [fully featured Windows app](https://git.zx2c4.com/wireguard-windows/about/), which uses this as a module.
-
-### FreeBSD
-
-This will run on FreeBSD. It does not yet support sticky sockets. Fwmark is mapped to `SO_USER_COOKIE`.
-
-### OpenBSD
-
-This will run on OpenBSD. It does not yet support sticky sockets. Fwmark is mapped to `SO_RTABLE`. Since the tun driver cannot have arbitrary interface names, you must either use `tun[0-9]+` for an explicit interface name or `tun` to have the program select one for you. If you choose `tun` as the interface name, and the environment variable `WG_TUN_NAME_FILE` is defined, then the actual name of the interface chosen by the kernel is written to the file specified by that variable.
-
-## Building
-
-This requires an installation of the latest version of [Go](https://go.dev/).
-
-```
-$ git clone https://git.zx2c4.com/wireguard-go
-$ cd wireguard-go
-$ make
+# Commit
+git commit -m "Complete wireguard-go package with NetBSD TUN support - module github.com/giangv11/wireguard-go1"
 ```
 
-## License
+### Step 2: Push to GitHub
 
-    Copyright (C) 2017-2023 WireGuard LLC. All Rights Reserved.
-    
-    Permission is hereby granted, free of charge, to any person obtaining a copy of
-    this software and associated documentation files (the "Software"), to deal in
-    the Software without restriction, including without limitation the rights to
-    use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
-    of the Software, and to permit persons to whom the Software is furnished to do
-    so, subject to the following conditions:
-    
-    The above copyright notice and this permission notice shall be included in all
-    copies or substantial portions of the Software.
-    
-    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-    SOFTWARE.
+```bash
+# Add remote
+git remote add origin https://github.com/giangv11/wireguard-go1.git
+
+# Push to tailscale branch
+git branch -M tailscale
+git push -u origin tailscale --force
+```
+
+**Note:** Use `--force` if you're replacing an existing version on GitHub.
+
+### Step 3: Get Commit Hash
+
+```bash
+git rev-parse HEAD
+```
+
+This will give you the commit hash like: `a1b2c3d4e5f6789012345678901234567890abcd`
+
+### Step 4: Update Tailscale go.mod
+
+Edit `d:\New folder\tailscale\go.mod` line 435:
+
+**Format:** `v0.0.0-YYYYMMDDHHMMSS-<first-12-chars-of-commit>`
+
+**Get timestamp:**
+```bash
+git log -1 --format=%ct HEAD
+# Convert Unix timestamp to YYYYMMDDHHMMSS format
+```
+
+**Example:**
+```go
+replace github.com/tailscale/wireguard-go => github.com/giangv11/wireguard-go1 v0.0.0-20260122120000-a1b2c3d4e5f6
+```
+
+### Step 5: Update Tailscale Dependencies
+
+```bash
+cd "d:\New folder\tailscale"
+go mod tidy
+```
+
+### Step 6: Build and Test
+
+```bash
+# Build Tailscale
+go build tailscale.com/cmd/tailscaled
+
+# Test on NetBSD
+sudo ./tailscaled
+```
+
+## ✅ Verification
+
+After pushing and updating Tailscale:
+
+1. ✅ All wireguard-go imports in Tailscale will use your fork
+2. ✅ NetBSD TUN networking will be enabled
+3. ✅ Tailscale will work with your custom wireguard-go1 package
+
+## 📝 NetBSD TUN Implementation
+
+The `tun/tun_netbsd.go` file provides:
+- TUN device creation via `/dev/tun`
+- Interface name management
+- MTU configuration
+- Route socket event monitoring
+- IPv6 link-local address handling
+- Proper cleanup on close
+
+## 🎯 Summary
+
+Your complete wireguard-go1 package is ready at:
+**`d:\New folder\golang\wireguard-go1\`**
+
+Just push it to GitHub and update Tailscale's go.mod with the commit hash! 🚀

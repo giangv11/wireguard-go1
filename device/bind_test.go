@@ -8,7 +8,7 @@ package device
 import (
 	"errors"
 
-	"github.com/tailscale/wireguard-go/conn"
+	"github.com/giangv11/wireguard-go1/conn"
 )
 
 type DummyDatagram struct {
@@ -54,3 +54,4 @@ func (b *DummyBind) Close() error {
 func (b *DummyBind) Send(buf []byte, end conn.Endpoint) error {
 	return nil
 }
+

@@ -13,7 +13,7 @@ import (
 	"io"
 	"unsafe"
 
-	"github.com/tailscale/wireguard-go/conn"
+	"github.com/giangv11/wireguard-go1/conn"
 	"golang.org/x/sys/unix"
 )
 
@@ -909,3 +909,4 @@ func handleGRO(bufs [][]byte, offset int, tcpTable *tcpGROTable, udpTable *udpGR
 	errUDP := applyUDPCoalesceAccounting(bufs, offset, udpTable)
 	return errors.Join(errTCP, errUDP)
 }
+
