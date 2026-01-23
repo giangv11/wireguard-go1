@@ -30,6 +30,10 @@ const (
 	_SIOCSIFINFO_IN6        = 0xc048696d
 	_ND6_IFF_AUTO_LINKLOCAL = 0x20
 	_ND6_IFF_NO_DAD         = 0x100
+
+	// SIOCSIFNAME - Set interface name (NetBSD)
+	// _IOW('i', 23, struct ifreq) = 0x80206917
+	_SIOCSIFNAME = 0x80206917
 )
 
 // Iface requests with just the name
@@ -252,7 +256,7 @@ func CreateTUN(name string, mtu int) (Device, error) {
 		var ifr ifreqPtr
 		copy(ifr.Name[:], assignedName)
 		ifr.Data = uintptr(unsafe.Pointer(&newnp[0]))
-		_, _, errno = unix.Syscall(unix.SYS_IOCTL, uintptr(confd), uintptr(unix.SIOCSIFNAME), uintptr(unsafe.Pointer(&ifr)))
+		_, _, errno = unix.Syscall(unix.SYS_IOCTL, uintptr(confd), uintptr(_SIOCSIFNAME), uintptr(unsafe.Pointer(&ifr)))
 		if errno != 0 {
 			tunFile.Close()
 			tunDestroy(assignedName)
